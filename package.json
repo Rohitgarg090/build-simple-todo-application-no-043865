@@ -1,0 +1,32 @@
+{
+  "name": "simple-todo-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A minimal personal todo app with Expo mobile frontend and Django REST API backend",
+  "workspaces": [
+    "mobile"
+  ],
+  "scripts": {
+    "mobile:start": "cd mobile && npx expo start",
+    "mobile:start:android": "cd mobile && npx expo start --android",
+    "mobile:start:ios": "cd mobile && npx expo start --ios",
+    "mobile:install": "cd mobile && npm install",
+    "mobile:lint": "cd mobile && npx expo lint",
+    "backend:run": "cd backend && python manage.py runserver 0.0.0.0:8000",
+    "backend:migrate": "docker compose exec backend python manage.py migrate",
+    "backend:makemigrations": "docker compose exec backend python manage.py makemigrations",
+    "backend:createsuperuser": "docker compose exec -it backend python manage.py createsuperuser",
+    "backend:shell": "docker compose exec backend python manage.py shell",
+    "backend:install": "cd backend && pip install -r requirements.txt",
+    "docker:up": "docker compose up --build",
+    "docker:up:detached": "docker compose up --build -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "docker:logs:backend": "docker compose logs -f backend",
+    "setup": "npm install && cd mobile && npm install && echo '\n✅ Setup complete! Copy .env.example to .env and fill in your values.'",
+    "clean": "docker compose down -v && rm -rf node_modules mobile/node_modules"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
